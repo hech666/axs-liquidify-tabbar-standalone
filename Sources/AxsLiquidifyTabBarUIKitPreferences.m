@@ -2,7 +2,11 @@
 #import <CoreFoundation/CoreFoundation.h>
 #import <UIKit/UIKit.h>
 #if __has_include(<roothide.h>)
+// The upstream header has one unused inline parameter under strict -Werror.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-parameter"
 #import <roothide.h>
+#pragma clang diagnostic pop
 #else
 extern NSString *rootfs(NSString *) __attribute__((overloadable));
 extern NSString *jbroot(NSString *) __attribute__((overloadable));
