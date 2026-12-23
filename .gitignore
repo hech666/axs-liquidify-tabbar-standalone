@@ -1,0 +1,4 @@
+.theos/
+packages/
+ci/__pycache__/
+ci/SYNTAX.json
